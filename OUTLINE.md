@@ -205,12 +205,14 @@
 - FID/CLIPScore 的含义与局限。
 - 动手：文生图 + ControlNet 条件生成，做一次系统评测。
 
-#### 第 21 章 视觉-语言模型
-- CLIP 对比学习、zero-shot 分类与检索。
-- BLIP-2/LLaVA 架构、图像描述与 VQA。
-- 开放词汇检测/分割（Grounding DINO + SAM）。
-- 幻觉、评测与安全边界。
-- 动手：本地 VLM 推理与评测，比较不同提示策略。
+#### 第 21 章 视觉-语言模型与多模态大模型
+- CLIP/SigLIP 对比学习、zero-shot 分类与检索。
+- 从 BLIP-2/LLaVA 到编码器-投影-LLM 架构，projector 与视觉 token 预算。
+- 训练配方：对齐、视觉指令微调、DPO 偏好优化；只监督答案与打包掩码。
+- 开放词汇检测/分割（Grounding DINO + SAM）、坐标约定与能力边界。
+- 推理部署：prefill/decode、KV cache、token 压缩、量化与延迟指标。
+- 能力矩阵、benchmark 污染、LLM 裁判偏差、幻觉与间接提示注入。
+- 动手：CPU 上训练微型多模态模型，比较 patch 大小与 token 预算。
 
 ### 第六部分 工程落地与研究进阶
 
