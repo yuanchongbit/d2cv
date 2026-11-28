@@ -10,7 +10,7 @@ book:
   title: "动手学计算机视觉"
   subtitle: "Dive into Computer Vision"
   author: "yuanchongbit"
-  date: "2026-10-23"
+  date: "2026-11-29"
   search: true
   repo-url: "https://github.com/yuanchongbit/d2cv"
   repo-actions: [edit, issue]
@@ -61,9 +61,10 @@ book:
         - 22-data/index.qmd
         - 23-deployment/index.qmd
         - 24-robustness/index.qmd
-        - 25-project-ad/index.qmd
-        - 26-project-3d/index.qmd
-        - 27-research/index.qmd
+        - 25-ad-detection/index.qmd
+        - 26-project-ad/index.qmd
+        - 27-project-3d/index.qmd
+        - 28-research/index.qmd
   appendices:
     - appendix/math/index.qmd
     - appendix/environment/index.qmd
