@@ -207,7 +207,7 @@ print("centers:", tuple(centers.shape), "features:", tuple(features.shape))
 print("feature sample:\n", features[:3].round(decimals=2))
 ```
 
-每个 pillar 的特征可以扩展为“相对 pillar 中心的偏移、平均强度、点数和最大高度”。PointPillars 的检测头在 BEV 特征图上做 anchor 分类和框回归，框用 $(x, y, z, w, l, h, \theta)$ 表示。
+每个 pillar 的特征可以扩展为“相对 pillar 中心的偏移、平均强度、点数和最大高度”。PointPillars 的检测头在 BEV 特征图上做 anchor 分类和框回归，框用 $(x, y, z, w, l, h, \theta)$ 表示。注意这是原始论文的顺序；本书第 27 章统一用 $(x, y, z, l, w, h, \theta)$，复用代码时务必核对尺寸顺序。
 
 3D 检测的评估与 2D 不同：BEV IoU 只在俯视图计算，3D IoU 还要考虑高度和旋转角。KITTI 按难度（Easy/Moderate/Hard）和类别分别报告 AP，且 AP 的计算协议（11 点/40 点）会影响结果。
 
@@ -355,12 +355,12 @@ compensated = (p1_in_e0 - p0_ego) / dt
 R0 = T0[:2, :2]
 print("raw ground velocity:", raw[:n_ground].mean(0).round(decimals=2).tolist())
 print("compensated ground velocity:", compensated[:n_ground].mean(0).round(decimals=2).tolist())
-print("object velocity in ego0:", compensated[n_ground:].mean(0).round(decimals=2).tolist())
+print("object absolute velocity in ego0 axes:", compensated[n_ground:].mean(0).round(decimals=2).tolist())
 print("recovered world velocity:",
       (R0 @ compensated[n_ground:].mean(0)).round(decimals=2).tolist())
 ```
 
-未补偿时，静止地面在车体系下以约 $(-5, 0.6)$ m/s 向后运动；补偿后接近 0。目标的 ego 系速度约 $(6.1, 0.4)$ m/s，转回世界系后恢复到 $(6.0, 1.0)$ m/s。这一步步就是 3D 感知里“从点流向目标速度”的核心：**先补偿 ego motion，再在统一参考系里差分或拟合**。代码只演示平移；真实刚体还可能旋转，需要把运动分解为中心平移和绕中心的角速度。
+未补偿时，静止地面在车体系下以约 $(-5, 0.6)$ m/s 向后运动；补偿后接近 0。目标的**绝对**速度在 ego0 轴系下约 $(6.1, 0.4)$ m/s，转回世界系后恢复到 $(6.0, 1.0)$ m/s。注意这不是相对 ego 的速度：ego 以约 5 m/s 前进，减去后相对速度约 $(1.1, 0.4)$ m/s。这一步步就是 3D 感知里“从点流向目标速度”的核心：**先补偿 ego motion，再在统一参考系里差分或拟合**。代码只演示平移；真实刚体还可能旋转，需要把运动分解为中心平移和绕中心的角速度。
 
 真实点云没有逐点对应关系，场景流通常用 ICP/最近邻、刚性运动分割或学习的场景流网络估计。遮挡、稀疏、反光和多普勒效应都会带来外点。工程上很少直接把逐点场景流喂给规划器，而是先聚类成目标，再用跟踪或滤波得到目标级速度。
 

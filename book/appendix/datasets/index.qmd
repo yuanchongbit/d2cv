@@ -23,7 +23,7 @@ title: "附录 C：数据集与指标手册"
 | ADE20K | 语义分割 | 20k 训练 / 2k 验证 | 150 类 | 研究用途 [@zhou2017ade20k] |
 | Cityscapes | 语义/实例分割 | 5k 精细标注 | 19/30 类 | 非商业研究 [@cordts2016cityscapes] |
 | KITTI | 2D/3D 检测、深度、光流 | 7,481 训练 / 7,518 测试 | 汽车、行人、骑行者等 | CC BY-NC-SA 3.0 [@geiger2012kitti] |
-| nuScenes | 3D 检测、跟踪、预测 | 1000 场景、约 34 万关键帧 | 10 类、多传感器 | CC BY-NC-SA 4.0 [@caesar2020nuscenes] |
+| nuScenes | 3D 检测、跟踪、预测 | 1000 场景、约 4 万关键帧 | 23 类标注（检测 10 类）、多传感器 | CC BY-NC-SA 4.0 [@caesar2020nuscenes] |
 | Waymo Open | 3D 检测/跟踪/分割 | 1,150 场景 | 车辆、行人、骑行者 | 非商业 [@sun2020waymo] |
 | MOT17/20 | 多目标跟踪 | 14 / 8 个视频 | 行人 | 研究用途 [@milan2016mot16] |
 | LAION-5B | 图文预训练 | 约 58.5 亿图文对 | 网络抓取 | 研究用途；版权与隐私风险高 [@schuhmann2022laion] |

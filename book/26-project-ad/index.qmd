@@ -116,7 +116,7 @@ print("ego points:\n", transform_points(points_cam, T_ego_cam).round(decimals=2)
 
 传感器不是同时曝光的。相机、激光雷达、毫米波雷达各自有时间戳，频率也不同。融合前要解决：
 
-- **硬件同步**：用 PTP/gPPS 给传感器统一时钟；
+- **硬件同步**：用 PTP/gPTP 给传感器统一时钟；
 - **软件对齐**：按最近邻或插值找到时间最接近的帧；
 - **运动补偿**：激光雷达扫描期间车辆在运动，点云需要按 ego motion 去畸变。
 
@@ -311,9 +311,10 @@ for result in results:
 
 ```json
 {
-  "frame_id": 1024,
+  "frame_id": "ego",
+  "frame_index": 1024,
   "timestamp": 1720000000.123,
-  "coordinate_frame": "ego",
+  "timestamp_semantics": "exposure_mid",
   "model_version": "det-v3.2",
   "objects": [
     {
@@ -330,7 +331,7 @@ for result in results:
 }
 ```
 
-字段命名要固定，单位要写清。下游规划器不应该猜 `center_3d` 是相机坐标还是车体坐标。版本字段用于回滚和问题定位。
+字段命名要固定，单位要写清。`frame_id` 按第 25 章的定义表示坐标系名称（这里是 `ego`），帧序号用 `frame_index` 单独表达；`timestamp` 还要标明语义（曝光中间、扫描开始或数据到达）。下游规划器不应该猜 `center_3d` 是相机坐标还是车体坐标。版本字段用于回滚和问题定位。
 
 ## 26.9 项目交付清单
 
@@ -369,7 +370,7 @@ for result in results:
 
 ## 练习
 
-1. 用 25.4 的链路，给两个目标加入不同的深度值，比较 3D 位置和速度估计。
+1. 用 26.4 的链路，给两个目标加入不同的深度值，比较 3D 位置和速度估计。
 2. 把 `T_ego_cam` 的 $y$ 轴符号取反，观察输出变化，并解释哪个符合你的坐标系定义。
 3. 给跟踪器加入“连续 3 帧未匹配才删除”的逻辑，观察 ID switch。
 4. 设计一个时间同步误差实验：给激光雷达加 50 ms 延迟，测量 3D 框偏移。

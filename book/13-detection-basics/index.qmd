@@ -207,7 +207,7 @@ print("AP@0.5:", round(average_precision(pred_boxes, pred_scores, gt_boxes), 4))
 print("AP@0.75:", round(average_precision(pred_boxes, pred_scores, gt_boxes, 0.75), 4))
 ```
 
-这组预测中前两个是 TP，第三个 FP，第四个在 IoU=0.5 时是 TP。AP@0.5 约为 0.916；AP@0.75 降到约 0.663，因为第四个框的 IoU 只有 0.64，直接变成 FP。定位精度的重要性在这里体现得很清楚。**mAP** 就是各类别 AP 的平均；COCO 还会再对 10 个 IoU 阈值和 4 个尺度取平均。
+这组预测中前两个是 TP，第三个 FP，第四个在 IoU=0.5 时是 TP。AP@0.5 约为 0.916；AP@0.75 降到约 0.663，因为第四个框的 IoU 只有 0.64，直接变成 FP。定位精度的重要性在这里体现得很清楚。**mAP** 就是各类别 AP 的平均；COCO 的主指标 AP 再对 10 个 IoU 阈值（0.50:0.05:0.95）和 80 个类别取平均，而 AP-small/medium/large 是按目标面积分桶后**单独报告**的指标，不参与主 AP 的平均。
 
 计算 AP 时有三个协议差异必须写清：
 
